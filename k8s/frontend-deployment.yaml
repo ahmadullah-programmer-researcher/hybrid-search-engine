@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smart-search-frontend
+  namespace: smart-search
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: smart-search-frontend
+  template:
+    metadata:
+      labels:
+        app: smart-search-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: gcr.io/PROJECT_ID/smart-search-frontend:1.0.0
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: smart-search-frontend
+  namespace: smart-search
+spec:
+  type: LoadBalancer
+  selector:
+    app: smart-search-frontend
+  ports:
+    - port: 80
+      targetPort: 80

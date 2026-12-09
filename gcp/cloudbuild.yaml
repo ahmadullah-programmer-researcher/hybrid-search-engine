@@ -1,0 +1,16 @@
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args: ["build", "-t", "gcr.io/$PROJECT_ID/smart-search-backend:$SHORT_SHA", "-f", "backend/Dockerfile", "."]
+
+  - name: "gcr.io/cloud-builders/docker"
+    args: ["build", "-t", "gcr.io/$PROJECT_ID/smart-search-frontend:$SHORT_SHA", "-f", "frontend/Dockerfile", "."]
+
+  - name: "gcr.io/cloud-builders/docker"
+    args: ["push", "gcr.io/$PROJECT_ID/smart-search-backend:$SHORT_SHA"]
+
+  - name: "gcr.io/cloud-builders/docker"
+    args: ["push", "gcr.io/$PROJECT_ID/smart-search-frontend:$SHORT_SHA"]
+
+images:
+  - "gcr.io/$PROJECT_ID/smart-search-backend:$SHORT_SHA"
+  - "gcr.io/$PROJECT_ID/smart-search-frontend:$SHORT_SHA"
